@@ -282,7 +282,11 @@ public class ColecaoFilmes implements Serializable {
     }
 
     public ArrayList<Emprestimo> historicoAmigo(String alcunha) throws AmigoNaoEncontradoException {
-        Amigo a = procurarAmigo(alcunha);
+        return emprestimosDe(procurarAmigo(alcunha));
+    }
+
+    // todos os emprestimos feitos a um amigo (usado no historico e na estatistica)
+    private ArrayList<Emprestimo> emprestimosDe(Amigo a) {
         ArrayList<Emprestimo> r = new ArrayList<Emprestimo>();
         for (int i = 0; i < movimentos.size(); i++) {
             Movimento m = movimentos.get(i);
@@ -382,13 +386,7 @@ public class ColecaoFilmes implements Serializable {
         Amigo melhor = null;
         int max = 0;
         for (int i = 0; i < amigos.size(); i++) {
-            int n = 0;
-            for (int j = 0; j < movimentos.size(); j++) {
-                Movimento m = movimentos.get(j);
-                if (m instanceof Emprestimo && ((Emprestimo) m).getAmigo() == amigos.get(i)) {
-                    n++;
-                }
-            }
+            int n = emprestimosDe(amigos.get(i)).size();
             if (n > max) {
                 max = n;
                 melhor = amigos.get(i);

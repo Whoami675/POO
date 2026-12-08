@@ -302,14 +302,14 @@ public class JanelaController {
         aPreencherFiltros = true;
         preencher(cbFRealizador, colecao.realizadoresUsados());
         preencher(cbFAtor, colecao.atoresUsados());
-        preencher(cbFGenero, lista(Filme.GENEROS));
+        preencher(cbFGenero, Filme.lista(Filme.GENEROS));
         preencher(cbFSaga, colecao.sagasUsadas());
-        ArrayList<String> formatos = lista(FilmeFisico.FORMATOS);
+        ArrayList<String> formatos = Filme.lista(FilmeFisico.FORMATOS);
         formatos.add("Digital");
         preencher(cbFFormato, formatos);
-        preencher(cbFPlataforma, lista(FilmeDigital.PLATAFORMAS));
+        preencher(cbFPlataforma, Filme.lista(FilmeDigital.PLATAFORMAS));
         preencher(cbFLocal, colecao.locaisUsados());
-        preencher(cbFEstado, lista(new String[]{Filme.DISPONIVEL, Filme.EMPRESTADO, Filme.VENDIDO, Filme.DESAPARECIDO}));
+        preencher(cbFEstado, Filme.lista(Filme.ESTADOS));
         aPreencherFiltros = false;
         onPesquisar();
     }
@@ -320,14 +320,6 @@ public class JanelaController {
         cb.getItems().setAll(TODOS);
         cb.getItems().addAll(valores);
         cb.setValue(antes != null && cb.getItems().contains(antes) ? antes : TODOS);
-    }
-
-    private ArrayList<String> lista(String[] v) {
-        ArrayList<String> r = new ArrayList<String>();
-        for (int i = 0; i < v.length; i++) {
-            r.add(v[i]);
-        }
-        return r;
     }
 
     // valor do filtro para a ColecaoFilmes: "" quando e "(todos)"
@@ -436,8 +428,8 @@ public class JanelaController {
     // uma entrada por linha; ignora linhas vazias
     private ArrayList<String> linhas(TextArea area) {
         ArrayList<String> r = new ArrayList<String>();
-        for (CharSequence linha : area.getParagraphs()) {
-            String s = linha.toString().trim();
+        for (int i = 0; i < area.getParagraphs().size(); i++) {
+            String s = area.getParagraphs().get(i).toString().trim();
             if (!s.equals("")) {
                 r.add(s);
             }

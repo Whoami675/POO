@@ -254,19 +254,16 @@ public class MenuConsola {
                 case 1: titulo = lerTexto("Parte do título (Enter = todos): "); break;
                 case 2: realizador = escolherOuTodos("Realizador", colecao.realizadoresUsados()); break;
                 case 3: ator = escolherOuTodos("Ator", colecao.atoresUsados()); break;
-                case 4: genero = escolherOuTodos("Género", lista(Filme.GENEROS)); break;
+                case 4: genero = escolherOuTodos("Género", Filme.lista(Filme.GENEROS)); break;
                 case 5: saga = escolherOuTodos("Saga", colecao.sagasUsadas()); break;
                 case 6:
-                    ArrayList<String> formatos = lista(FilmeFisico.FORMATOS);
+                    ArrayList<String> formatos = Filme.lista(FilmeFisico.FORMATOS);
                     formatos.add("Digital");
                     formato = escolherOuTodos("Formato", formatos);
                     break;
-                case 7: plataforma = escolherOuTodos("Plataforma", lista(FilmeDigital.PLATAFORMAS)); break;
+                case 7: plataforma = escolherOuTodos("Plataforma", Filme.lista(FilmeDigital.PLATAFORMAS)); break;
                 case 8: local = escolherOuTodos("Local", colecao.locaisUsados()); break;
-                case 9:
-                    estado = escolherOuTodos("Estado", lista(new String[]{Filme.DISPONIVEL, Filme.EMPRESTADO,
-                                                                          Filme.VENDIDO, Filme.DESAPARECIDO}));
-                    break;
+                case 9: estado = escolherOuTodos("Estado", Filme.lista(Filme.ESTADOS)); break;
                 case 10:
                     ArrayList<Filme> r = colecao.pesquisar(titulo, realizador, ator, genero, saga,
                                                            formato, plataforma, local, estado);
@@ -305,14 +302,6 @@ public class MenuConsola {
             n = lerInt("Escolha de 0 a " + valores.size() + ": ");
         }
         return n == 0 ? "" : valores.get(n - 1);
-    }
-
-    private static ArrayList<String> lista(String[] v) {
-        ArrayList<String> r = new ArrayList<String>();
-        for (int i = 0; i < v.length; i++) {
-            r.add(v[i]);
-        }
-        return r;
     }
 
     // ================= ESTATISTICAS =================

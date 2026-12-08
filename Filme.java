@@ -15,6 +15,7 @@ public abstract class Filme implements Serializable {
     public static final String EMPRESTADO = "Emprestado";
     public static final String VENDIDO = "Vendido";
     public static final String DESAPARECIDO = "Desaparecido";
+    public static final String[] ESTADOS = {DISPONIVEL, EMPRESTADO, VENDIDO, DESAPARECIDO};
 
     private int codigo;                // dado pela ColecaoFilmes
     private String titulo;
@@ -83,6 +84,15 @@ public abstract class Filme implements Serializable {
             }
         }
         return false;
+    }
+
+    // copia um array para um ArrayList (usado nas listas de escolha das duas interfaces)
+    public static ArrayList<String> lista(String[] v) {
+        ArrayList<String> r = new ArrayList<String>();
+        for (int i = 0; i < v.length; i++) {
+            r.add(v[i]);
+        }
+        return r;
     }
 
     // ---- getters e setters ----
