@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<TabPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+         fx:controller="JanelaController" tabClosingPolicy="UNAVAILABLE" prefWidth="1150" prefHeight="720">
+
+  <!-- ================= FILMES ================= -->
+  <Tab text="Filmes">
+    <HBox spacing="10">
+      <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+      <VBox spacing="6" HBox.hgrow="ALWAYS">
+        <Label text="Coleção" style="-fx-font-weight: bold"/>
+        <ListView fx:id="lstFilmes" VBox.vgrow="ALWAYS"/>
+        <Button text="Ver histórico do filme selecionado" onAction="#onHistoricoFilme"/>
+      </VBox>
+      <ScrollPane fitToWidth="true" prefWidth="430" minWidth="430">
+        <GridPane hgap="6" vgap="5">
+          <padding><Insets top="4" right="8" bottom="4" left="4"/></padding>
+          <columnConstraints><ColumnConstraints minWidth="120"/><ColumnConstraints hgrow="ALWAYS"/></columnConstraints>
+          <Label text="Novo filme" style="-fx-font-weight: bold" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+          <Label text="Tipo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+          <ComboBox fx:id="cbTipo" onAction="#onTipoMudou" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+          <Label text="Título" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+          <TextField fx:id="txtTitulo" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+          <Label text="Realizador" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+          <TextField fx:id="txtRealizador" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+          <Label text="Ano" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+          <TextField fx:id="txtAno" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+          <Label text="Duração (min)" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+          <TextField fx:id="txtDuracao" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+          <Label text="Classificação (1-10)" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+          <TextField fx:id="txtClassificacao" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+          <Label text="Formato" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+          <ComboBox fx:id="cbFormato" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+          <Label text="Local / prateleira" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+          <HBox spacing="4" GridPane.rowIndex="8" GridPane.columnIndex="1">
+            <ComboBox fx:id="cbLocal" onAction="#onLocalMudou" prefWidth="140"/>
+            <ComboBox fx:id="cbPrateleira" promptText="prat." prefWidth="80"/>
+            <TextField fx:id="txtOutroSitio" promptText="onde está" prefWidth="130"/>
+          </HBox>
+          <Label text="Plataforma" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
+          <ComboBox fx:id="cbPlataforma" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
+          <Label text="Géneros (até 4, Ctrl+clique)" wrapText="true" GridPane.rowIndex="10" GridPane.columnIndex="0"/>
+          <ListView fx:id="lstGeneros" prefHeight="110" GridPane.rowIndex="10" GridPane.columnIndex="1"/>
+          <Label text="Saga / n.º" GridPane.rowIndex="11" GridPane.columnIndex="0"/>
+          <HBox spacing="4" GridPane.rowIndex="11" GridPane.columnIndex="1">
+            <ComboBox fx:id="cbSaga" editable="true" promptText="sem saga" prefWidth="200"/>
+            <TextField fx:id="txtNumeroSaga" promptText="n.º" prefWidth="60"/>
+          </HBox>
+          <Label text="Idioma" GridPane.rowIndex="12" GridPane.columnIndex="0"/>
+          <TextField fx:id="txtIdioma" GridPane.rowIndex="12" GridPane.columnIndex="1"/>
+          <Label text="Idade mínima" GridPane.rowIndex="13" GridPane.columnIndex="0"/>
+          <TextField fx:id="txtIdade" text="0" GridPane.rowIndex="13" GridPane.columnIndex="1"/>
+          <Label text="Atores (1 por linha)" GridPane.rowIndex="14" GridPane.columnIndex="0"/>
+          <TextArea fx:id="txtAtores" prefHeight="55" GridPane.rowIndex="14" GridPane.columnIndex="1"/>
+          <Label text="Legendas (1 por linha)" GridPane.rowIndex="15" GridPane.columnIndex="0"/>
+          <TextArea fx:id="txtLegendas" prefHeight="45" GridPane.rowIndex="15" GridPane.columnIndex="1"/>
+          <Label text="Notas pessoais" GridPane.rowIndex="16" GridPane.columnIndex="0"/>
+          <TextField fx:id="txtNotas" GridPane.rowIndex="16" GridPane.columnIndex="1"/>
+          <Label text="Data da aquisição" GridPane.rowIndex="17" GridPane.columnIndex="0"/>
+          <DatePicker fx:id="dpAquisicao" GridPane.rowIndex="17" GridPane.columnIndex="1"/>
+          <Label text="Preço (0 = oferta)" GridPane.rowIndex="18" GridPane.columnIndex="0"/>
+          <TextField fx:id="txtPreco" text="0" GridPane.rowIndex="18" GridPane.columnIndex="1"/>
+          <Label text="Origem" GridPane.rowIndex="19" GridPane.columnIndex="0"/>
+          <TextField fx:id="txtOrigem" GridPane.rowIndex="19" GridPane.columnIndex="1"/>
+          <Button text="Adicionar filme" onAction="#onAdicionarFilme" GridPane.rowIndex="20" GridPane.columnIndex="1"/>
+        </GridPane>
+      </ScrollPane>
+    </HBox>
+  </Tab>
+
+  <!-- ================= AMIGOS ================= -->
+  <Tab text="Amigos">
+    <HBox spacing="10">
+      <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+      <VBox spacing="6" HBox.hgrow="ALWAYS">
+        <Label text="Amigos" style="-fx-font-weight: bold"/>
+        <ListView fx:id="lstAmigos" VBox.vgrow="ALWAYS"/>
+        <Button text="Ver empréstimos do amigo selecionado" onAction="#onHistoricoAmigo"/>
+      </VBox>
+      <GridPane hgap="6" vgap="6" prefWidth="380">
+        <Label text="Novo amigo" style="-fx-font-weight: bold" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <Label text="Nome *" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNome" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Alcunha *" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtAlcunha" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <Label text="Email" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtEmail" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        <Label text="Telefone" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtTelefone" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        <Button text="Registar amigo" onAction="#onRegistarAmigo" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+      </GridPane>
+    </HBox>
+  </Tab>
+
+  <!-- ================= MOVIMENTOS ================= -->
+  <Tab text="Movimentos">
+    <HBox spacing="10">
+      <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+      <VBox spacing="6" HBox.hgrow="ALWAYS">
+        <Label text="Todos os movimentos" style="-fx-font-weight: bold"/>
+        <ListView fx:id="lstMovimentos" VBox.vgrow="ALWAYS"/>
+      </VBox>
+      <GridPane hgap="6" vgap="6" prefWidth="430">
+        <columnConstraints><ColumnConstraints minWidth="130"/><ColumnConstraints hgrow="ALWAYS"/></columnConstraints>
+        <Label text="Filme" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbFilmeMov" prefWidth="280" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Data" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="dpData" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Separator GridPane.rowIndex="2" GridPane.columnIndex="0" GridPane.columnSpan="2"/>
+        <Label text="Amigo" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbAmigoMov" prefWidth="280" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        <Label text="Devolução prevista" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="dpPrevista" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        <HBox spacing="6" GridPane.rowIndex="5" GridPane.columnIndex="1">
+          <Button text="Emprestar" onAction="#onEmprestar"/>
+          <Button text="Devolver" onAction="#onDevolver"/>
+        </HBox>
+        <Separator GridPane.rowIndex="6" GridPane.columnIndex="0" GridPane.columnSpan="2"/>
+        <Label text="Preço da venda" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtPrecoVenda" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+        <Label text="Comprador" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtComprador" promptText="nome, eBay, Vinted..." GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+        <Button text="Vender" onAction="#onVender" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
+        <Separator GridPane.rowIndex="10" GridPane.columnIndex="0" GridPane.columnSpan="2"/>
+        <Label text="Motivo" GridPane.rowIndex="11" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtMotivo" GridPane.rowIndex="11" GridPane.columnIndex="1"/>
+        <Button text="Registar desaparecimento" onAction="#onDesaparecer" GridPane.rowIndex="12" GridPane.columnIndex="1"/>
+      </GridPane>
+    </HBox>
+  </Tab>
+
+  <!-- ================= PESQUISAS ================= -->
+  <Tab text="Pesquisas" onSelectionChanged="#onAbrirPesquisas">
+    <HBox spacing="10">
+      <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+      <GridPane hgap="6" vgap="6" minWidth="330">
+        <columnConstraints><ColumnConstraints minWidth="80"/><ColumnConstraints hgrow="ALWAYS"/></columnConstraints>
+        <Label text="Filtros (combinam-se)" style="-fx-font-weight: bold" GridPane.rowIndex="0" GridPane.columnIndex="0" GridPane.columnSpan="2"/>
+        <Label text="Título" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtFTitulo" promptText="parte do título (opcional)" onKeyReleased="#onPesquisar" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Realizador" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbFRealizador" onAction="#onPesquisar" prefWidth="240" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <Label text="Ator" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbFAtor" onAction="#onPesquisar" prefWidth="240" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        <Label text="Género" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbFGenero" onAction="#onPesquisar" prefWidth="240" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        <Label text="Saga" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbFSaga" onAction="#onPesquisar" prefWidth="240" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+        <Label text="Formato" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbFFormato" onAction="#onPesquisar" prefWidth="240" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+        <Label text="Plataforma" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbFPlataforma" onAction="#onPesquisar" prefWidth="240" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+        <Label text="Local" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbFLocal" onAction="#onPesquisar" prefWidth="240" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+        <Label text="Estado" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbFEstado" onAction="#onPesquisar" prefWidth="240" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
+        <HBox spacing="6" GridPane.rowIndex="10" GridPane.columnIndex="1">
+          <Button text="Limpar filtros" onAction="#onLimparFiltros"/>
+          <Button text="Empréstimos atrasados" onAction="#onAtrasados"/>
+        </HBox>
+      </GridPane>
+      <VBox spacing="6" HBox.hgrow="ALWAYS">
+        <Label fx:id="lblResultados" style="-fx-font-weight: bold"/>
+        <ListView fx:id="lstResultados" VBox.vgrow="ALWAYS"/>
+      </VBox>
+    </HBox>
+  </Tab>
+
+  <!-- ================= ESTATISTICAS ================= -->
+  <Tab text="Estatísticas" onSelectionChanged="#onAtualizarEstatisticas">
+    <VBox spacing="6">
+      <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+      <TextArea fx:id="txtEstatisticas" editable="false" VBox.vgrow="ALWAYS" style="-fx-font-family: monospace"/>
+    </VBox>
+  </Tab>
+</TabPane>
